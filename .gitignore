@@ -1,2 +1,7 @@
 /AGENTS.md
 /docs/
+/sudoku-src/.venv/
+/sudoku-src/build/
+/sudoku-src/dist/
+__pycache__/
+*.pyc
