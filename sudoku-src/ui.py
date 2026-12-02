@@ -3,6 +3,11 @@ import tkinter as tk
 from tkinter import font, messagebox, ttk
 
 
+# Windows版Tkでは0x8はAltではなくNumLockを表す。
+CONTROL_MASK = 0x0004
+ALT_MASK = 0x20000
+
+
 class App:
     def __init__(self, root, game, store):
         self.root, self.game, self.store = root, game, store
@@ -91,7 +96,7 @@ class App:
     def key(self, event):
         if self.selected is None or self.root.focus_get() is not self.canvas:
             return 'break'
-        if event.state & 0xC:  # Ctrl/Alt操作や貼り付けを数字入力として扱わない。
+        if event.state & (CONTROL_MASK | ALT_MASK):
             return 'break'
         value = None
         if event.char in '123456789' and len(event.char) == 1:

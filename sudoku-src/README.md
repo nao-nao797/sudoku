@@ -44,6 +44,13 @@ sudoku-src/.venv/Scripts/python.exe sudoku-src/main.py
 
 exeとソース起動は同じ保存先・多重起動制御を使用します。
 
+### チケット003：数字入力の修正確認
+NumLockオンをAlt操作と誤認する処理を修正しました。この変更はソースと build/onedir/Sudoku/Sudoku.exe に反映済みです。フォルダー形式は _internal を含むSudokuフォルダー全体を保持してください。
+上記のソース起動で、未クリア問題の空きマスをクリックし、NumLockオン・オフで上段数字の入力・上書き・Backspace/Deleteを確認してください。
+NumLockオンではテンキーの1～9も確認してください。NumLockオフで数字が送られないテンキーを、数字に変換する処理は追加していません。
+初期配置・クリア済み盤面の保護、Ctrl/Alt操作や禁止文字で入力が変化しないことも確認してください。
+ユーザーの更新指示によりexeを再ビルドし、フォルダー形式に修正が同梱されていることを静的に確認しました。exe自体は実行していません。単一exeはビルド成功後の確認で存在しないため、現在はフォルダー形式を案内しています。
+
 ## テストとexe作成
 ~~~powershell
 sudoku-src/.venv/Scripts/python.exe -m unittest discover -s sudoku-src/tests -v
